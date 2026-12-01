@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TEMP_FND_Work_Packets.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="temp--sprint-2-foundation-fnd-work-packets--a-plain-language-guide">TEMP · Sprint 2 Foundation (FND) Work Packets · A Plain-Language Guide</h1>
+<p><strong>Status:</strong> temporary working note, 1 December 2026. This is not a controlled document. It replaces the 25 November digest of the same name.
+<strong>Source:</strong> the &quot;For Humans&quot; section, §1 &quot;The Package&quot;, §2 and the session headings of each packet in <code>sdlc/sprints/S2/packets/FND/</code> (release 2). The packets are the source of truth. If this note and a packet disagree, the packet is correct.</p>
+<p>The data foundation is the shared database work that every pod builds on. It has 17 packets, F01 to F17. Each section below gives about half a page: what the packet is, what it gives the build, what to watch, and who does it.</p>
+<p>Sprint 2 week 1 is 23 to 27 November. Week 2 is 30 November to 4 December.</p>
+<h2 id="how-the-packets-fit-together">How The Packets Fit Together</h2>
+<p>The four groups below are a reading aid for this note. The packets do not use them.</p>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+  A["Rules and route<br/>F01 repository and CI<br/>F02 change route<br/>F04 permitted list<br/>F05 logical model"]
+  B["Shared parts<br/>F03 task contract<br/>F06 functions and triggers<br/>F07 test vectors<br/>F08 data access libraries<br/>F14 engine template"]
+  C["Schemas and data<br/>F09 wave 1<br/>F10 wave 2<br/>F13 seed data<br/>F16 FDE views"]
+  D["Runtime and proof<br/>F11 ledger append<br/>F12 outbox relay<br/>F15 measurements<br/>F17 shared dev cluster"]
+  A --> B --> C --> D
+</div></code></pre>
+<ol>
+<li>The rules and the route come first. They give one repository, one way to change the model and one agreed model.</li>
+<li>The shared parts give each pod the same functions, libraries and contracts.</li>
+<li>The schemas and the seed data let the pods move from their fakes to real tables.</li>
+<li>The runtime packets and the measurements prove the design in the DEV environment.</li>
+</ol>
+<hr>
+<h2 id="f01--the-coyote-data-repository-and-ci">F01 · The coyote-data Repository and CI</h2>
+<p><strong>In one line.</strong> This packet makes one GitHub repository, <code>coyote-data</code>, the checked home of all database code, with a CI job that builds the whole database from empty on each pull request.</p>
+<p><strong>The simple picture.</strong> Think of a workshop with one front door and an inspector at the door. Each change goes through the inspector, and the inspector rebuilds the whole house from bare ground to prove that it still stands. CI (continuous integration) is that inspector. CODEOWNERS is the list at the door that tells which team must approve a change to each room.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The <code>coyote-data</code> repository, with the staged folder as its first commit and the rules on <code>main</code> (a push without a pull request fails).</li>
+<li>A CI job that applies each Flyway migration (a numbered SQL file) to an empty PostgreSQL 18 database. The counts must agree with the local record of 23 Nov: 204 files, 194 tables, 671 tests passed.</li>
+<li>A two-session CI step that opens two database connections at the same time, for the lock tests that PGlite (a local PostgreSQL inside Node) cannot run.</li>
+<li>The base for every other FND item: F02, F06, F07, F08, F09, F10, F11 and F13 all add files here.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The two concurrency tests turn on only when F06 (Wed 25 Nov) and F11 (Tue 1 Dec) give their test content.</li>
+<li>The corrections to the staged workflow (§6.7) are <strong>[H]</strong> and wait for the data architect.</li>
+<li>The GitHub team members and the final answer on the SQL test harness (H-DF52) are to confirm by the head of product engineering.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the W2 landing zone owners, with the data architect. W2 builds it. Development done Wed 2 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F01_coyote-data-repository-and-ci.md">Packet</a></p>
+<hr>
+<h2 id="f02--the-change-request-route">F02 · The Change Request Route</h2>
+<p><strong>In one line.</strong> This packet gives the pods one route to ask for a change to the shared data model, with a decision in one working day and one line in one change log.</p>
+<p><strong>The simple picture.</strong> All pods share one building plan. If a pod wants a new window, it fills in a request form and sends it to the architect and to the pod's own reviewer. The pair decides within a day, and the decision goes into one logbook. Each change to the plan goes through this route.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The folder <code>coyote-data/change-requests/</code> with a README, a request template (DMCR, data model change request), the change log and a daily rota of deciders.</li>
+<li>CODEOWNERS lines that send each request to the data architect and the steward of the owner schema (the schema of the engine that owns the data).</li>
+<li>The existing change log rows (DMCR-S2-001 onwards) moved into the new log with their IDs, and one test request that is refused.</li>
+<li>The route that F05 uses for its gate changes from Tue 24 Nov, and that W5 and the other pods use from Wed 25 Nov.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The back-up decider seat is to confirm. Until then, the head of product engineering is the back-up.</li>
+<li>The package registry for a new library version is to confirm by the W2 landing zone owners.</li>
+<li>The place of the route folder is <strong>[H]</strong>, because the repository setup method does not show it yet.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the data architect (custodian of the data model). The foundation team builds it. Development done Tue 24 Nov. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F02_change-request-route.md">Packet</a></p>
+<hr>
+<h2 id="f03--the-e9-task-contract-and-the-proposal-pattern">F03 · The E9 Task Contract and the Proposal Pattern</h2>
+<p><strong>In one line.</strong> This packet publishes on day 1 one contract for each step where a person must decide, so that every pod with a review step builds it the same way.</p>
+<p><strong>The simple picture.</strong> Think of an in-tray. The owner engine writes a note that asks for a decision (a proposal). E9, the workflow engine, puts a task in the person's in-tray and keeps a bookmark where the workflow waits (an open wait). The person decides. E9 then takes the decision back to the owner engine, which records it on its own note (the write-back).</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The contract note <code>docs/task-and-proposal-contract.md</code>: <code>kyc.task</code>, <code>kyc.open_wait</code>, the five proposal tables, the write-back route, the idempotency key (a key that makes a repeat call safe), the code map, and the timeout and subject rules.</li>
+<li>SQL tests and Python library tests that prove the staged schemas follow the contract.</li>
+<li>The confirmed list of Sprint 2 review steps.</li>
+<li>One pattern for A2 (E9) and for W5, W1-A and W1-B, who build review steps from week 1.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>Several items are to confirm by Wed 25 Nov: the E6 sign-off that has no case, the E6 decision values, and when <code>task_id</code> is written on a proposal.</li>
+<li>E12 proposal versions and the C04 subject version are <strong>[H]</strong> with the W1-B pod lead.</li>
+<li>Each pod lead with a review step must confirm the note in writing by Wed 25 Nov (risk R7).</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the data architect, with the A2 pod lead (to confirm). The data architect builds it, with the A2 lead. Development done Wed 25 Nov. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F03_e9-task-open-wait-and-proposal-pattern.md">Packet</a></p>
+<hr>
+<h2 id="f04--the-registry-schema-and-the-permitted-list">F04 · The Registry Schema and the Permitted List</h2>
+<p><strong>In one line.</strong> This packet gives the database one list of permitted reads between schemas, a test that fails CI on any grant outside that list, and one registry for every contract and event envelope.</p>
+<p><strong>The simple picture.</strong> Think of an office with key cards. The permitted list is the one register of which team may open which door. A test walks the building each night and reports any door that opens without a line in the register. The contract registry is the library catalogue where each published contract gets one shelf number.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The <code>registry</code> schema and the seed permitted list (<code>registry.permitted_read</code>), the grant test for every role, and a cycle check that fails if two engines read each other.</li>
+<li>The contract registry in <code>coyote-e11</code>: folder layout, CODEOWNERS, contract CI that refuses a bad ID or a breaking change.</li>
+<li>The B3 envelope v1: the common wrapper of each event (CloudEvents 1.0 with the Coyote extensions).</li>
+<li>F06, F09, F10, F12 and F16 depend on it. About 25 contract packets register in <code>coyote-e11</code> from Tue 24 Nov.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>E6 and E10 read each other's schemas, which the cycle check sees as a cycle. The cycle check treats <code>ref</code> as its own node <strong>[H]</strong> until the A2 lead and the data architect confirm.</li>
+<li>The home of the API pairs between engines is to confirm. The permitted list holds database grants only.</li>
+<li>The GitHub team names and the CI read token are to confirm.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the data architect, with the A2 pod lead (E11 owner, to confirm). The foundation team builds S1 and S2. The A2 pod builds S3 and S4. Development done Tue 24 Nov. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F04_registry-schema-and-permitted-list.md">Packet</a></p>
+<hr>
+<h2 id="f05--the-logical-model">F05 · The Logical Model</h2>
+<p><strong>In one line.</strong> This packet closes the logical model gate: the data architect and the schema stewards review the model and each applied change, and agree it as the base for the schemas and contracts.</p>
+<p><strong>The simple picture.</strong> The logical model is the plan of the house before the builders pour concrete. It says which rooms exist, what each room holds, and which doors connect them. The gate is the meeting where each pod's reviewer signs the plan for their own rooms. After the signature, the builders (F09 and F10) start.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>A review of <code>DM-Conceptual.md</code> and <code>DM-Logical.md</code> v0.3 (16 domains), including the joins and open points.</li>
+<li>A decision on each applied change in the change log, and on the open requests DMCR-S2-017 to 019.</li>
+<li>One gate record (<code>phase-6-gate.md</code>) with the steward review of each schema and the data architect's agreement.</li>
+<li>An agreed model for schema wave 1 (F09) and for the v1 contract review that each pod does by Fri 27 Nov.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>Two change requests (the nominee flag and the tamper check result) stay open, outside the gate agreement.</li>
+<li>If F02 has not moved the change log yet, the decisions go into the old log file and F02 copies them.</li>
+<li>The ADO ID and the commit trailer for a record-only commit are to confirm.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the data architect, with the schema stewards. The data architect and the stewards do the review, and a coding agent drafts the records. Gate closed Tue 24 Nov (wave 1) and Wed 25 Nov (wave 2). · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F05_logical-model.md">Packet</a></p>
+<hr>
+<h2 id="f06--the-common-functions-and-triggers">F06 · The Common Functions and Triggers</h2>
+<p><strong>In one line.</strong> This packet owns the shared database functions that give every table its audit columns, its history and its case lock, and the register of applications that may write.</p>
+<p><strong>The simple picture.</strong> A trigger is a rule that the database runs on each write, like a stamp machine on a conveyor belt. The first stamp writes who changed the row and when (audit). The second puts a copy of the old row in an archive drawer (the ODS twin, a history table in the <code>ods</code> schema). The third stops any write to a case after the case closes (the case lock).</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The audit, history and case lock triggers, and the lock allow list (the approved writes that can pass the case lock).</li>
+<li>The 24 system identities: registered applications, such as a workflow task or the outbox relay, that write with no user token.</li>
+<li>A trigger order test, a two-connection case lock test for the F01 CI step, and a one-page note for the stewards.</li>
+<li>Every table of F09 and F10 uses these functions. An error here gives an incorrect row in every table.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The IAM role of each deployed caller is to confirm by the W2 lead (Wed 2 Dec).</li>
+<li>The compliance owner must approve the allow list rows by Fri 27 Nov.</li>
+<li>The owner and approver of the system identities are to confirm by the head of product engineering.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the data architect, with the W3 security lead. The data architect builds it with the W3 security engineer seats. Development done Thu 26 Nov. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F06_common-functions-and-triggers.md">Packet</a></p>
+<hr>
+<h2 id="f07--the-rfc-8785-test-vectors">F07 · The RFC 8785 Test Vectors</h2>
+<p><strong>In one line.</strong> This packet proves that Python, TypeScript and SQL turn the same JSON value into the same text and the same hash, so that the ledger chain stays valid.</p>
+<p><strong>The simple picture.</strong> Each ledger entry has a fingerprint (a SHA-256 hash). JSON can be written in many ways with the same meaning, so two programs can give two fingerprints. RFC 8785 is the rule that gives one exact text for each JSON value. A test vector is a worked answer sheet: an input and the exact output that each language must give.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>One shared vector file <code>rfc8785-vectors.json</code> with general cases and one ledger entry for each chain type.</li>
+<li>One pinned RFC 8785 package for Python and one for TypeScript, each recorded in the IP register.</li>
+<li>Three tests (Python, TypeScript, SQL) that run the same file in CI. A change to one canonical text fails all three.</li>
+<li>F11 (ledger append), F08 (the libraries) and the A2 E8 module use the file.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The <code>row_sha256</code> rule is <strong>[H]</strong> until the E8 spec owner confirms it.</li>
+<li>The JSON schema version in the ledger vectors is <strong>[H]</strong> with the A2 pod lead.</li>
+<li>The export names of the canonicaliser differ between F07 and F08. The data architect confirms them.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the W3 security lead, with the security engineer seats. The W3 seats build it, and the W2 landing zone owners add the CI steps. Development done Thu 26 Nov. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F07_rfc8785-test-vectors.md">Packet</a></p>
+<hr>
+<h2 id="f08--the-data-access-libraries-and-fakes">F08 · The Data Access Libraries and Fakes</h2>
+<p><strong>In one line.</strong> This packet publishes the two libraries that every engine and BFF uses to write to the database, each with a fake that behaves the same as the real database.</p>
+<p><strong>The simple picture.</strong> The library is the one approved form that each engine uses to send a write. The form fills in the tenant and the user, checks the row version, and puts any event in the outbox (a table row that holds an event until the relay sends it), all in one transaction. The fake is a practice copy of the form. A pod can test on it with no database, and the fake gives the same answers as the real one.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li><code>coyote-data-access</code> 0.1.0 (Python, for engines and agents) and <code>@coyote/data-access</code> 0.1.0 (TypeScript, for the two BFFs).</li>
+<li>Shared fixtures: 14 test cases that both fakes and the real database pass in the same way.</li>
+<li>The release 2 outbox changes, the system actor context, the case scope check and the canonical JSON export over F07.</li>
+<li>Each pod changes its own in-memory fake to this library from Fri 27 Nov.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The Python tests have not run yet, because the build machine has no Python. S1 makes them green in CI.</li>
+<li>The library owners (W3 for Python, W2 for TypeScript) and the package registry are to confirm.</li>
+<li>The case scope check and the repeat behaviour of <code>Outbox.add</code> are to confirm with the data architect and the A2 lead.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the W3 security lead (Python) and the W2 landing zone owners (TypeScript), to confirm with the data architect. The W3 seats and a W2 engineer build it. Development done Fri 27 Nov. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F08_data-access-libraries-and-fakes.md">Packet</a></p>
+<hr>
+<h2 id="f09--schema-wave-1">F09 · Schema Wave 1</h2>
+<p><strong>In one line.</strong> This packet reviews, tests and releases the first eight real schemas, and builds the two E10 edge operations on the real <code>party</code> tables.</p>
+<p><strong>The simple picture.</strong> The foundation team has already built the first rooms of the house. Now each pod's reviewer walks through the rooms they will live in and signs them off. Each old request from the pods gets a test that proves the room does what was asked. Then the keys go to the pods.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The schemas <code>party</code>, <code>ref</code>, <code>kyc</code>, <code>control</code>, <code>requirement</code>, <code>evidence</code>, <code>platform</code> and <code>registry</code> (and the <code>source</code> tables), with history twins, grants and RLS (row-level security: a session sees only the rows of its tenant).</li>
+<li>One SQL test file for each of the eleven old packets, and a release note for each schema.</li>
+<li>The E10 operations <code>recordRelationship</code> and <code>endRelationship</code> in <code>coyote-e10</code>.</li>
+<li>W5 starts on <code>party</code> and <code>ref</code> from Wed 25 Nov. A2, W1-A, W1-B, W4 and W5 change their fakes for the real tables from Fri 27 Nov.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The candidate path of <code>recordRelationship</code> is <strong>[H]</strong> with the W5 pod lead.</li>
+<li>Several test details are to confirm with the stewards: the evidence version key, the data class check on <code>control</code>, and the order of stream versions.</li>
+<li>The edge operations prove in DEV only when F17 gives the schema copy.</li>
+</ul>
+<p><strong>Who and when.</strong> Owner: the data architect, with the stewards of W5, A2 and W1-A. The foundation team builds it, and the W5 steward builds S8 with them. Development done Wed 2 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F09_schema-wave-1.md">Packet</a></p>
+<hr>
+<h2 id="f10--schema-wave-2">F10 · Schema Wave 2</h2>
+<p><strong>In one line.</strong> This packet reviews and releases the second set of real database schemas, so that three pods can move from their fakes to real tables on Tue 1 Dec.</p>
+<p><strong>The simple picture.</strong> Think of a new office building where the rooms are already built. Before the tenants move in, each tenant walks through its rooms with the architect and signs that each room is correct. Wave 2 does this for eight schemas: <code>cdd</code> (risk and screening), <code>readiness</code>, <code>engagement</code> (client requests), <code>ledger</code>, <code>source</code>, <code>migration</code>, <code>meta</code> (the data dictionary) and an empty <code>fde</code> schema. Each schema comes with its history copy (the <code>ods</code> twin), its grants and row-level security (RLS), which is a database rule that shows each tenant only its own rows.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>Eight reviewed schemas, one SQL test file for each old acceptance row, and one release note for each schema.</li>
+<li>W1-B (E12 risk, E5), A2 (E8 ledger, E13 engagement, E4, E7) and W5 (E2, C10) use these tables from Tue 1 Dec.</li>
+<li>F11 takes the ledger tables, and F16 takes the <code>fde</code> and <code>meta</code> schemas.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The place of the steward review record and the release notes is to confirm by the data architect. Until then, the steward approval on each pull request is the record.</li>
+<li>The JSON Schemas of <code>cdd.specialist_result.inputs</code> and <code>engagement.response</code> are to confirm by W1-B and A2. The tests use test schema IDs until then.</li>
+<li>The <code>app_id</code> of the outbox relay is to confirm by the A2 lead through F12.</li>
+</ul>
+<p><strong>Who and when.</strong> The data architect (DA) owns it, with the schema stewards of W1-B, A2 and W5. The foundation team builds. The wave releases Tue 1 Dec, and development is done Wed 2 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F10_schema-wave-2.md">Packet</a></p>
+<hr>
+<h2 id="f11--the-ledger-append-and-hash-chain">F11 · The Ledger Append and Hash Chain</h2>
+<p><strong>In one line.</strong> This packet reviews and tests the one database function that writes each product decision into a tamper-evident ledger.</p>
+<p><strong>The simple picture.</strong> Think of a paper logbook where each new line also copies a fingerprint of the line above it. If a person changes an old line, the fingerprints after it stop agreeing, and an inspector sees the break. A hash chain works in the same way: each entry holds the hash (a digital fingerprint) of the entry before it. The function <code>ledger.fn_append</code> adds the entries, and a verifier function calculates the chain again and reports the first break.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>A reviewed and tested <code>ledger.fn_append</code>, the chain trigger, the chain heads, the verifier functions and the grants for the two callers.</li>
+<li>An E9 workflow step writes its decision and its ledger entry in one transaction from Tue 1 Dec.</li>
+<li>The outbox relay of F12 appends the entries of engines that decide outside an E9 step.</li>
+<li>A handover note to the A2 builder of E8 (A2-G02). The code is already staged: on 23 Nov the local run passed 669 tests.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>Three release 2 changes (DMCR-S2-095 and -096) are applied for review. If the review rejects one, a new change request reverses it.</li>
+<li>The row hash rule of ES-E8 is to confirm with the E8 spec owner. The test vectors of F07 depend on it.</li>
+<li>A separate error code for a retry-key conflict is to confirm by the data architect.</li>
+</ul>
+<p><strong>Who and when.</strong> The data architect (DA) owns it, with the A2 schema steward and the W3 security lead as reviewers. The foundation team builds. Sessions are Mon 30 Nov and Tue 1 Dec, and development is done Tue 1 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F11_ledger-append-and-hash-chain.md">Packet</a></p>
+<hr>
+<h2 id="f12--the-event-envelope-outbox-and-relay">F12 · The Event Envelope, Outbox and Relay</h2>
+<p><strong>In one line.</strong> This packet builds the relay that takes events from the outbox tables and publishes them to EventBridge in the standard B3 envelope.</p>
+<p><strong>The simple picture.</strong> Think of an office out-tray. A clerk puts a letter in the tray in the same moment that the clerk files the record. A courier comes each minute, takes the letters, puts each one in a standard envelope and marks it sent. The outbox is the tray: a table row that holds an event until the relay sends it. The relay is the courier: a scheduled Lambda. If two couriers come together, a database lock (<code>FOR UPDATE SKIP LOCKED</code>) gives each letter to one courier only.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The claim and mark statements, with a test that runs two relays at the same time.</li>
+<li>A generic relay in Python with a handler for each row kind, and its Lambda stack in CDK.</li>
+<li>A2-G02 adds the ledger handler, the alarm and the lag metric to this relay.</li>
+<li>A2-G03, W5-G02, W5-G05 and each event consumer receive events with a stable ID, so that each consumer can remove duplicates.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The relay sends each event at least once. Each consumer must remove duplicates by the event ID.</li>
+<li>The schedule rate and the batch size are to confirm by the A2 lead. The default is one minute and 100 rows.</li>
+<li>The DEV proof on Fri 4 Dec depends on the shared DEV database of F17 and on the secret and key grants that W3 confirms.</li>
+</ul>
+<p><strong>Who and when.</strong> The A2 pod lead owns it (to confirm), with the data architect. The A2 platform engineer builds the relay. Development is done Tue 1 Dec, and the DEV proof is Fri 4 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F12_event-envelope-outbox-and-relay.md">Packet</a></p>
+<hr>
+<h2 id="f13--reference-and-seed-data">F13 · Reference and Seed Data</h2>
+<p><strong>In one line.</strong> This packet gives each environment the same starting data: reference lists, code lists, client match keys, reuse parameters and a synthetic book of ten existing clients.</p>
+<p><strong>The simple picture.</strong> Think of a new shop that opens with a stocked shelf: price lists, product codes and a few sample customer cards. Each branch opens with the same shelf, so that each test starts from the same place. A seed is a versioned SQL file that loads this starting data. All of the data is synthetic or public reference data.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The seeds that this packet owns, with a new seed for <code>match_key_rule</code> (how to find an existing client) and <code>reuse_param</code> (when to reuse earlier evidence).</li>
+<li>W5 uses the match keys and reuse parameters for matching and reuse from Wed 25 Nov.</li>
+<li>Checks of the synthetic book that W5 writes: schema, hashes, source keys, coverage and synthetic markers. The refresh and reuse features use the book in week 2.</li>
+<li>A record of the W1-B review of the CRRM v2.2 risk values. W1-A writes the rule rows themselves.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The client match keys and the reuse window store (<code>reuse_param</code> or a W1-A pack row) are to confirm.</li>
+<li>The real seed values come from ClientCo FCR and the business architect at Sprint 3 planning. Until then, the seeds hold test values.</li>
+<li>The final CRRM v2.2 check waits for the W1-A manifest v2 release on Fri 4 Dec.</li>
+</ul>
+<p><strong>Who and when.</strong> The data architect (DA) owns it. The W1-A lead owns the rule rows and the W5 lead owns the book. The foundation team builds with a coding agent. Development is done Wed 2 Dec, with the final CRRM check after Fri 4 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F13_reference-and-seed-data.md">Packet</a></p>
+<hr>
+<h2 id="f14--the-engine-repository-template">F14 · The Engine Repository Template</h2>
+<p><strong>In one line.</strong> This packet adds the data access library and a session-context hook to the template that each new engine repository copies.</p>
+<p><strong>The simple picture.</strong> Think of a starter kit for a new kitchen: the plumbing is connected, a test tap works, and a note explains how to connect an old kitchen too. Each pod makes its engine repositories from one template, <code>coyote-service-template</code>. The session-context hook is a small function that makes the tenant, user, app and correlation context for each database call. A fake is an in-memory database for unit tests.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>A Python form of the template for the engines, with <code>coyote-data-access</code>, the hook, one unit test on the fake and one integration test on PostgreSQL 18.</li>
+<li>A small TypeScript form for the BFFs, with <code>@coyote/data-access</code>.</li>
+<li>An update note for pods that already have a repository.</li>
+<li>Each pod uses the template when it changes from its fakes to the library, from Fri 27 Nov.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The final hook lives in <code>coyote-common</code>, and A2 builds it. It arrives Wed 2 Dec. Until then, the template carries an interim hook with the same interface.</li>
+<li>The package name rule <code>src/coyote_&lt;engine&gt;/</code>, the CI values (ruff, uv, Python 3.12) and the package registry are to confirm.</li>
+</ul>
+<p><strong>Who and when.</strong> The W2 landing zone owners own it. The A1 integration architect seat (to name) builds the template, with the A2 platform engineer and the data architect. The template is ready Thu 26 Nov, and development is done Wed 2 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F14_engine-repository-template.md">Packet</a></p>
+<hr>
+<h2 id="f15--the-measurements">F15 · The Measurements</h2>
+<p><strong>In one line.</strong> This packet measures three design choices on synthetic data and records each result against its target, so that each ADR rests on evidence.</p>
+<p><strong>The simple picture.</strong> Think of a bridge design that assumes a load limit. Before traffic starts, an engineer drives test trucks over it and writes down the numbers. Here the three tests are:</p>
+<ul>
+<li>RLS latency: row-level security (the tenant rule on each table) must keep case reads and writes fast.</li>
+<li>Write cost: the history trigger must fit the write budget of the case path.</li>
+<li>The ownership walk: the query that follows ownership links up the party graph must answer fast on 20,000 parties.</li>
+</ul>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>A result record for each test, with its p95 (the time that 95 of each 100 queries meet), its target and its query plan.</li>
+<li>Targets: RLS within 10 per cent of the same query without RLS; at most 5 ms added for each write; a walk at depth 10 in at most 250 ms.</li>
+<li>The data architect decides on each record. If a result misses, ADR-PLAT-017 or the RLS rule changes before development ends.</li>
+<li>W5 and W1-B use the walk result.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The write budget, the walk target and the graph shape are interim values that the A2 lead must confirm.</li>
+<li>The CI results are provisional. A repeat on the F17 dev cluster needs a separate database there, which is to confirm with W2.</li>
+</ul>
+<p><strong>Who and when.</strong> The data architect owns it, with the DBA seat, the W2 landing zone owners and the W3 security lead. The DBA seat builds. RLS by Fri 27 Nov, the other two by Wed 2 Dec. Development is done Wed 2 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F15_measurements-rls-write-cost-and-walk.md">Packet</a></p>
+<hr>
+<h2 id="f16--the-fde-views-and-the-meta-dictionary">F16 · The FDE Views and the Meta Dictionary</h2>
+<p><strong>In one line.</strong> This packet gives the forward deployed engineers three read-only views that explain why the product asks for a document, and keeps the <code>meta</code> dictionary equal to the data dictionary.</p>
+<p><strong>The simple picture.</strong> Think of a museum label beside each exhibit. The label tells the visitor where the piece came from and why it is there. It shows no private details of the owner. The three views in the <code>fde</code> schema do the same: they show which rule, which policy clause and which evidence lead to each request. A view is a stored query that reads like a table.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li><code>fde.rule_source_map</code>, <code>fde.evidence_map</code> and <code>fde.requirement_instance_why</code>, read by the role <code>fde_reader</code>.</li>
+<li>One E11 permitted-list row and one column grant for each source table. A column grant gives a role only the named columns.</li>
+<li>A test that keeps columns with a <code>pii</code> tag (personal data) out of the views.</li>
+<li>A check mode for the dictionary generator. The FDEs use the views from week 3, and Studio can show them in Sprint 3.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>The column list of each view is to confirm with the FDE seat. Work starts from the proposed lists.</li>
+<li>The join from an evidence need to its evidence items is to confirm with the W5 steward.</li>
+<li>The route that gives FDE tooling its tenant context in DEV is to confirm by the data architect.</li>
+</ul>
+<p><strong>Who and when.</strong> The data architect (DA) owns it, with the forward deployed engineer. The data foundation team builds. Sessions are Wed 2 Dec to Fri 4 Dec, and development is done Fri 4 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F16_fde-views-and-meta-dictionary.md">Packet</a></p>
+<hr>
+<h2 id="f17--the-shared-dev-cluster">F17 · The Shared Dev Cluster</h2>
+<p><strong>In one line.</strong> This packet deploys one Aurora PostgreSQL cluster with one shared database, <code>onb_db</code>, for all pods and live services in the DEV environment.</p>
+<p><strong>The simple picture.</strong> Think of a shared workshop. Until now, each team practised at its own bench. Now all teams use one workshop with one front door, one key for each team, and three locked cabinets for records that must stay as they are. The cluster lives in the Arturo mirror DEV account of the NTT DATA AWS environment. RDS Proxy is the front door: an AWS service that pools the database connections. Object Lock is an S3 setting that keeps each stored version for a set time.</p>
+<p><strong>What it gives the build.</strong></p>
+<ul>
+<li>The cluster, RDS Proxy, the database <code>onb_db</code>, one secret for each login role, and the Flyway runner that applies <code>coyote-data</code> to <code>onb_db</code>.</li>
+<li>Three S3 Object Lock stores: the evidence vault (W5-G02, W3-G01), the A2-G02 store and the W1-A pack archive.</li>
+<li>A1 starts its live runs on Mon 7 Dec. F12 uses the <code>outbox_relay</code> secret, and F15 repeats its measurements here.</li>
+</ul>
+<p><strong>Watch for.</strong></p>
+<ul>
+<li>Phase 14 starts only when the head of product engineering starts it.</li>
+<li>All pods share one tenant. Each pod uses its own case IDs and does not delete the rows of another pod. This rule is to confirm.</li>
+<li>The grant form that lets a Verdi engine role read an Arturo secret is to confirm with the W3 security lead.</li>
+</ul>
+<p><strong>Who and when.</strong> The W2 landing zone owners own it. Platform engineer seat PE-2 (to name) builds, with W3 for the keys. The data architect approves the login roles. Sessions run Mon 30 Nov to Fri 4 Dec, and development is done Fri 4 Dec. · <a href="sdlc/sprints/S2/packets/FND/TP-S2-FND-F17_shared-dev-cluster.md">Packet</a></p>
+
+</body>
+</html>

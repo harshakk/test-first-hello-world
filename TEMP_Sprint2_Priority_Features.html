@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TEMP_Sprint2_Priority_Features.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="temp--sprint-2-priority-features--a-plain-language-guide">TEMP · Sprint 2 Priority Features · A Plain-Language Guide</h1>
+<p><strong>Status:</strong> temporary working note, 1 December 2026. This is not a controlled document.
+<strong>Source:</strong> for each feature, the header, the dated note and Part A of the TFS, the council review brief, and the FFD where a markdown copy exists (F-015 and F-016). The other FFDs exist as <code>.docx</code> only. The TFS and the review briefs are the source of truth. If this note and a TFS disagree, the TFS is correct.</p>
+<p>Sprint 2 runs from 23 November to 11 December 2026. It has 12 features in 13 increments, because F-019 has two (F019.1 and F019.2). Six enablers support them: the scenario harness, the WF-E9 parent, the synthetic book, the DEV stacks, the portal shells and the demo slice. This note covers the 12 features only. F-013 (evidence verification) is in Sprint 3, so the features below name it as a dependency only.</p>
+<p>Each section is about one page. It tells what the feature does, what Sprint 2 builds, how it works, and the key challenge areas.</p>
+<h2 id="the-features-at-a-glance">The Features At A Glance</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+<th>Engines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-004</td>
+<td>Calculates the KYC requirements that apply to a case</td>
+<td>E1, E6</td>
+</tr>
+<tr>
+<td>F-006</td>
+<td>Collects the last review of an existing client as a baseline</td>
+<td>E3</td>
+</tr>
+<tr>
+<td>F-007</td>
+<td>Checks if evidence that the client gave before can be used again</td>
+<td>E3, E6</td>
+</tr>
+<tr>
+<td>F-008</td>
+<td>Compares required and held evidence, and publishes the gaps</td>
+<td>E3</td>
+</tr>
+<tr>
+<td>F-010</td>
+<td>Turns the gaps into a request to the client, and chases it</td>
+<td>E13, E9, X1</td>
+</tr>
+<tr>
+<td>F-011</td>
+<td>Lets the client answer, upload and submit</td>
+<td>E13, E3, X1</td>
+</tr>
+<tr>
+<td>F-012</td>
+<td>Registers, reads and links each document with an AI agent</td>
+<td>E3, E7 (AG-01, AG-02), E9</td>
+</tr>
+<tr>
+<td>F-015</td>
+<td>Confirms which legal entity the case is about</td>
+<td>E10, E3, E9</td>
+</tr>
+<tr>
+<td>F-016</td>
+<td>Builds the picture of who owns and controls the entity</td>
+<td>E10, E3, E9</td>
+</tr>
+<tr>
+<td>F-018</td>
+<td>Screens each party and records each result and decision</td>
+<td>E12, E9</td>
+</tr>
+<tr>
+<td>F-019</td>
+<td>Rates the risk and sets the due diligence treatment</td>
+<td>E12, E7 (AG-14), E6</td>
+</tr>
+<tr>
+<td>F-020</td>
+<td>Sends a case to the FCR or EDD specialists and returns the result</td>
+<td>E12, E9, X3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-features-fit-together">How The Features Fit Together</h2>
+<p>The diagram is a reading aid. It shows the two main paths of a case in Sprint 2. The E9 workflow runs them, and some steps run in parallel.</p>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+  subgraph EV[Evidence path]
+    F004[F-004 requirements] --> F008[F-008 gaps]
+    F006[F-006 baseline] --> F007[F-007 reuse] --> F008
+    F008 --> F010[F-010 request] --> F011[F-011 response] --> F012[F-012 registration]
+    F012 --> F008
+  end
+  subgraph PR[Party and risk path]
+    F015[F-015 entity] --> F016[F-016 ownership] --> F018[F-018 screening] --> F019[F-019 rating]
+    F019 --> F020[F-020 FCR and EDD review]
+    F018 --> F020
+  end
+  F015 --> F004
+  F019 --> F004
+  F016 --> F004
+</div></code></pre>
+<ol>
+<li>F-015 confirms the entity. The requirement set of F-004 and the rating of F-019 use that identity.</li>
+<li>F-004, F-006 and F-007 tell the product what is required and what it already holds. F-008 compares them and publishes the gaps.</li>
+<li>F-010 and F-011 ask the client for the gaps and collect the answers. F-012 registers each new document, and the gap list updates.</li>
+<li>F-016 and F-018 give the ownership picture and the screening results. F-019 rates the risk before and after ownership. A high or unclear result goes to the specialists through F-020. A screening hit can also go there.</li>
+</ol>
+<hr>
+<h2 id="f-004--requirement-set-derivation">F-004 · Requirement Set Derivation</h2>
+<p><strong>In one line.</strong> For each onboarding case, the product calculates the list of KYC requirements that apply, and it records why each one applies.</p>
+<p><strong>The simple picture.</strong> Think of a travel visa checklist. The documents you must give depend on your country, your type of trip and your history. F-004 makes that checklist for each client case. The rules come from a signed rule book, and the case keeps the version that it started with. If a fact about the client changes, the product makes a new version of the checklist and records the differences.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Week 1: E6, the policy and configuration store, gets its tables and contracts. A load script releases a signed rule pack, manifest v1, from the 313 seed rows of Appendix A. The pack has the label &quot;provisional, not ClientCo validated&quot;.</li>
+<li>Week 2: E1, the requirements engine, gets an evaluator that applies entity, due diligence (DD) and party rules. It also gets three-stream layering and change records between set versions for F-008.</li>
+<li>Week 3: the 83 associated-party rows apply to the parties from F-016, and <code>applyRequirementException</code> supports F-020.1. Rule tests run on the golden cases.</li>
+<li>Lead pod: W1-A (requirements and rules). Contributing pods: A2 (workflow), W5 (evidence) and W1-B (risk, through E12, the risk engine).</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>At case start, E9, the case workflow, asks E6 for the current rule pack and pins that version on the case.</li>
+<li>E9 reads the party and risk data, and it calls E1 with the case context and the pack version.</li>
+<li>E1 returns a requirement set with a version, a state and any unresolved selectors.</li>
+<li>E1 publishes an event. E3, the evidence vault, and F-008 read the set and the evidence need of each requirement.</li>
+<li>If the context changes, E1 makes a new set version and records the change between the versions.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Unvalidated rule content.</strong> ClientCo has not yet validated the seed rows. Release beyond DEV waits for that validation (OD-E6-11, lead PM, to confirm).</li>
+<li><strong>Golden cases.</strong> The acceptance tests need expected sets from the golden cases (OD-CD-C02-14, C02 owner with the KYC SME and the testing pod). Until then, the release check runs in &quot;report&quot; mode in DEV only.</li>
+<li><strong>Precedence between streams.</strong> The order between the three streams and the modifiers is open (OD-E6-02, the C01, C02 and C05 owners). Manifest v1 carries one stream with a provisional order.</li>
+<li><strong>Requirements by role.</strong> A rule can require a director before the product knows the director. The interim design keeps a role instance with no party, and it splits the instance when the parties arrive (OD-TFS-F004.1-02, <strong>[H]</strong>).</li>
+<li><strong>The &quot;screening only&quot; DD level.</strong> The Appendix A grid has no column for this level. E1 returns a provisional set with an unresolved selector until the C02 owner and the KYC SME confirm the rows (OD-TFS-F004.1-01).
+<strong>Sources.</strong> <a href="sdlc/features/F-004/TFS-F004.1.md">TFS-F004.1</a> · <a href="sdlc/features/F-004/review/REVIEW-TFS-F004.1.md">Review brief</a></li>
+</ul>
+<hr>
+<h2 id="f-006--existing-client-baseline">F-006 · Existing Client Baseline</h2>
+<p><strong>In one line.</strong> For an existing client, the product collects the last completed review and its documents into one read-only baseline for the new case.</p>
+<p><strong>The simple picture.</strong> Think of a doctor who opens your file before a check-up. The doctor first reads your last visit, the tests that you had, and any part of the file that is incomplete. The doctor does not decide yet if the old tests are still good. F-006 makes that file for a returning client. It shows each part with its source and its state, so the analyst knows where history is available and where it is incomplete.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Week 2: the <code>API-E3-baseline</code> contract and its event, three tables in the evidence schema, and <code>assembleBaseline</code> in E3, the evidence vault.</li>
+<li>Week 3: <code>registerPriorReviews</code>, a book-load step that loads the prior reviews of ten synthetic clients, completeness checks, a state and a reason for each component, <code>getBaseline</code>, and a stub for the Everest source.</li>
+<li>E9, the case workflow, calls the baseline step before the initial risk rating for a refresh case (<strong>[H]</strong>). The screen X2-VIEW-04 in X2, the internal staff front end, shows the baseline.</li>
+<li>Lead pod: W5 (evidence and data). Contributing: the data architect, A2 (workflow) and W4 (front end).</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>A book-load step registers the document references and the prior reviews of each client.</li>
+<li>For a refresh case, the E9 parent calls <code>assembleBaseline</code> with the client party.</li>
+<li>E3 selects the prior review by a configured rule. It gives each component a state: Available, Missing, Incomplete or Source unavailable, each with a reason.</li>
+<li>E3 writes a record to E8, the decision ledger, and returns the baseline ID and the completeness.</li>
+<li>E12, the risk engine, reads the prior risk profile, and the evidence child reads the baseline before the reuse check of F-007.</li>
+<li>The analyst sees the baseline in X2-VIEW-04, read only.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Provisional criteria.</strong> The FFD readiness checklist marks the feature as not ready for the sprint. The completeness and selection criteria (C03-CFG-03 and C03-CFG-12) are provisional until the KYC SME confirms them.</li>
+<li><strong>The real source.</strong> The Everest field list and access method are to confirm (OD-E10-08, the ClientCo stakeholder and the Everest owner, S3). Sprint 2 uses a stub.</li>
+<li><strong>Refresh order.</strong> The baseline now comes before the initial risk rating (PU-32). The design authority must confirm this order (OD-TFS-F006.1-06).</li>
+<li><strong>A record that has no case.</strong> A prior review belongs to the client. This conflicts with the case path rule and the transaction scope by case, so two waivers and an A2 decision are needed (ADR-W-F006.1-01, OD-TFS-F006.1-03).</li>
+<li><strong>Week 3 load.</strong> The data architect and the W5 AI engineer are above the 30-hour cap in week 3. The screen first meets live data on Thu 10 Dec, one day before the acceptance run.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-006/TFS-F006.1.md">TFS-F006.1</a> · <a href="sdlc/features/F-006/review/REVIEW-TFS-F006.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-007--evidence-validity-and-reuse">F-007 · Evidence Validity and Reuse</h2>
+<p><strong>In one line.</strong> For each evidence need of a case, the product checks if evidence that the client already gave can be used again.</p>
+<p><strong>The simple picture.</strong> Think of a passport check at an airport. The officer looks at your passport and asks two questions: is it still valid, and is it the right document for this trip? If yes, you do not need a new one. F-007 asks the same questions about each document that the client gave before. The answer is one of three: reusable, validation or review required, or not reusable. Each answer has its reason.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Week 1: the <code>API-E3-reuse</code> contract with a mock.</li>
+<li>Week 2: provisional validity and reuse rules (C03-CFG-01 and C03-CFG-07), and the expected outcome for each synthetic book client.</li>
+<li>Week 3: the <code>reuse_decision</code> table and <code>checkReuse</code> in E3, the evidence vault. Also the need input from E1, the requirements engine, supersession on a material change, and <code>listReuseDecisions</code>.</li>
+<li>Week 3 also adds a lookup of held evidence for a new case of an existing E10 party (PU-18), and the reuse outcome view in X2, the staff front end.</li>
+<li>Lead pod: W5. Contributing: A2 (the E9 call) and W4 (the view).</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>E9, the case workflow, reads the client status from E10, the entity and reference data engine.</li>
+<li>E9 calls <code>checkReuse</code> with the case, the need IDs, the requirement set version and the client status.</li>
+<li>E3 reads the evidence need definitions from E1 for that set version.</li>
+<li>E3 finds candidates in the baseline (refresh) or in the evidence that the party holds (existing client).</li>
+<li>E3 applies the rules and writes one E8 decision record for each need that has a candidate.</li>
+<li>E3 returns the outcome and the reasons. F-008 then uses them to set the need status.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Access to evidence across cases.</strong> The party-scoped read must agree with the data access rules. It stays behind a flag until InfoSec signs the waiver (OD-E3-18, the C03 owner and InfoSec). The PU-18 test can show &quot;blocked&quot; on Fri 11 Dec.</li>
+<li><strong>Rules that do not agree.</strong> The engine spec gives &quot;not reusable&quot; for an unresolved purpose. The FFD asks for a review (OD-TFS-F007.1-01). The rule for a need with several candidates is also open (OD-TFS-F007.1-03, C03 owner).</li>
+<li><strong>Provisional rule values.</strong> The validity windows for each document type are provisional until the KYC SME and C02 confirm them.</li>
+<li><strong>Place in the refresh path.</strong> It is open whether F-007 must finish before ownership starts (OD-TFS-F007.1-09, product team).</li>
+<li><strong>Late build.</strong> The build moved from week 2 to week 3. Builder 2 and the data engineer are well above the 30-hour cap in week 3.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-007/TFS-F007.1.md">TFS-F007.1</a> · <a href="sdlc/features/F-007/review/REVIEW-TFS-F007.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-008--gap-list-and-gap-event">F-008 · Gap List and Gap Event</h2>
+<p><strong>In one line.</strong> The product compares the required evidence with the evidence that it has, and it keeps a list of the gaps that it publishes to other parts of the product.</p>
+<p><strong>The simple picture.</strong> Think of a shopping list on a fridge. Each time someone brings food home, an item comes off the list. When the recipe changes, new items go on. F-008 keeps that list for each case. Each gap has a category and a route, for example the onboarding team or the client portal. When the list changes, the product sends an event, so that the outreach step can ask the client for the right items.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Week 1: the <code>API-E3-needs</code> and <code>EVT-E3-gap-set-changed</code> contracts, and the routing rows (F008-CFG-01) in E6, the configuration store.</li>
+<li>Week 2: the needs and gaps tables in the evidence schema, the gap objects, and the live gap event.</li>
+<li>Week 3: <code>evaluateNeeds</code> with the need status, the gap entry with category and route, a refresh on a requirement change or an ownership need, and the status of the subset that enables ownership.</li>
+<li>The E9 evidence child calls <code>evaluateNeeds</code>, waits for a signal, and evaluates again on a new set version. The X2 and X3 gap list views and the Cleared state are in this increment (RC-51, decided 23 Nov).</li>
+<li>Lead pod: W5. Contributing: W1-A (E1 change records), A2 (E9), W1-B (ownership needs) and W4 (views).</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>E9 calls <code>evaluateNeeds</code> with the case and the requirement set version.</li>
+<li>E3 reads the requirement set from E1, the requirements engine, and the routing rows from the pinned E6 pack.</li>
+<li>E3 sets the status of each need, writes the gaps with category and route, and returns the gap set version.</li>
+<li>E3 publishes <code>e3.gap-set.changed</code>. The request child of C06, client engagement, asks for the items.</li>
+<li>When E1 makes a new set version, or C04 needs more ownership information, E3 adds, updates, closes or reopens the affected gaps. It publishes again only when the set changes.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Need status after an upload.</strong> F-013, content verification, is on hold. The interim rule counts a &quot;reusable&quot; outcome as satisfied and uses seeded data for the later tests (OD-TFS-F008.1-09, W5 lead with the product team, to confirm).</li>
+<li><strong>Who starts the refresh.</strong> E3 subscribes to the events, and E9 can also call it. The design authority must confirm this (OD-TFS-F008.1-03).</li>
+<li><strong>Route and category values.</strong> The ClientCo document list for each category is to confirm. Sprint 2 uses sample values (OD-TFS-F008.1-05, product lead with ClientCo).</li>
+<li><strong>Boundary with F-007.</strong> The two features share the needs module, so the split of tables and calls must stay clear (OD-TFS-F008.1-06).</li>
+<li><strong>Load.</strong> Several W5 people are far above the 30-hour cap in week 3.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-008/TFS-F008.1.md">TFS-F008.1</a> · <a href="sdlc/features/F-008/review/REVIEW-TFS-F008.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-010--client-requests">F-010 · Client Requests</h2>
+<p><strong>In one line.</strong> F-010 turns the open evidence gaps of a case into a clear request to the client, sends it, and chases items that stay open.</p>
+<p><strong>The simple picture.</strong> Think of a school office that sends a parent a list of the forms it still needs. The list says which form each child needs and when it is due. If a form does not arrive, the office sends a reminder, and after two reminders a staff member calls. F-010 does the same for a KYC case: it reads the gaps, writes one request with items for each party, and follows each item until the gap closes.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-010.1 in weeks 2 and 3 (30 November to 11 December). Pod A2 leads, and A1 holds the specification.</li>
+<li>E13, the Engagement engine, holds requests, items and the communication record. A2 builds it with the notification adapter.</li>
+<li>E9, the orchestration engine, runs the request child workflow: issue, wait, reminders and the follow-up task.</li>
+<li>W4 builds the views in X1 (client portal), X2 (journey workspace, the RM view) and X3 (case operations). W2 configures email through Amazon SES.</li>
+<li>W5 supplies the gap set event from E3, the evidence vault. W1-A supplies the requirement line and approves the C06 configuration rows.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>E3 publishes a changed gap set for the case.</li>
+<li>The request child calls E13 to create a request, with items grouped by party and a template version.</li>
+<li>The release check uses auto-issue. E13 issues the request, and the adapter sends a templated email.</li>
+<li>The child waits in the shared wait table. The client sees the items in X1, and staff see them in X2 and X3.</li>
+<li>When a gap closes or changes, E3 tells E13, and E13 completes the wait.</li>
+<li>If an item has no response, the chase step sends reminders. After two reminders, it opens a KYC Ops task in X3.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Closure after an upload.</strong> F-013 is on hold, so a real closure in Sprint 2 comes only from a reuse outcome or an E1 <code>REMOVED</code> change. Three acceptance tests run on a stub gap set event and carry the label &quot;F-013 on hold&quot; (OD-TFS-F010.1-04, head of product engineering).</li>
+<li><strong>Client email privacy.</strong> SES delivery events carry the recipient address. The council moved them to a queue that only the adapter reads, with a one-day retention.</li>
+<li><strong>Template text.</strong> Every C06 configuration row is provisional. The AU template text needs ClientCo approval before UAT (OD-CD-C06-11).</li>
+<li><strong>Follow-up outcomes.</strong> The three outcome codes of the KYC Ops task are for the C06 owner to confirm.</li>
+<li><strong>Seat load.</strong> A2 seats hold rows of other features on the same days. The dates hold when the A2 lead names the seven A2 people.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-010/TFS-F010.1.md">TFS-F010.1</a> · <a href="sdlc/features/F-010/review/REVIEW-TFS-F010.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-011--client-responses-and-uploads">F-011 · Client Responses and Uploads</h2>
+<p><strong>In one line.</strong> F-011 lets the client answer each request item, upload files safely, get a quick check of each file, and submit.</p>
+<p><strong>The simple picture.</strong> Think of a post office counter that takes a parcel. The clerk scans it for danger, checks that the label matches the contents, and gives a receipt. The parcel then goes to the right department. F-011 does the same for client documents: scan, quick check, receipt, then hand-off to the case.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-011.1 in weeks 2 and 3. Pod W4 leads, and A1 holds the specification.</li>
+<li>W4 builds the X1 (client portal) response, upload and submission screens, the RM upload in X2, and the portal and staff back-end routes.</li>
+<li>W5 builds the E3 (evidence vault) upload check result, the promotion of an upload, the declarations, and a content check after the malware scan.</li>
+<li>A2 builds the E13 (Engagement engine) response operations, the AG-05 pre-check agent call, the upload-check workflow and the hand-off.</li>
+<li>W3 builds the quarantine access controls and the security tests of the upload path.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>The client uploads a file in X1. The portal back end streams it to a quarantine bucket in E3.</li>
+<li>Amazon GuardDuty scans the file. E3 then checks the file type and size.</li>
+<li>The upload-check workflow renders the first page and asks AG-05 if the page matches the item. A mismatch gives a warning, and the client can still submit.</li>
+<li>The client saves, then submits. E13 gives a receipt reference.</li>
+<li>The request child promotes the upload or records a declaration (&quot;not available&quot; or a non-CIP alternative).</li>
+<li>For a non-CIP alternative, E12 (the risk engine) raises a specialist trigger, and the case sends a referral to FCR (Financial Crime Risk).</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Upload security.</strong> The council added a deny on the scan tag for all roles except the scan role, a check of the file bytes, and an E10 relationship check before each change. The W3 security lead reviews each portal change.</li>
+<li><strong>Confirmation content.</strong> A provisional yes or no confirmation for each item is in scope (RC-52). Its content follows the client questionnaire when it is ready. The C06 owner is to confirm.</li>
+<li><strong>Email responses.</strong> Response capture by email is to confirm by the tech lead, with the C06 owner (OD-F011-02). In Sprint 2 the client answers in X1, or the RM uploads in X2.</li>
+<li><strong>Pre-check threshold.</strong> The default pack holds THR-C06-01 at 1.00, so every AG-05 result is &quot;Unable to assess&quot;. Tests use a test pack at 0.80.</li>
+<li><strong>Prompt injection.</strong> A guardrail with a prompt-attack filter applies to AG-05. The check on uploads is to confirm with the ClientCo security contact (OD-E3-10).</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-011/TFS-F011.1.md">TFS-F011.1</a> · <a href="sdlc/features/F-011/review/REVIEW-TFS-F011.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-012--ingest-classify-extract-and-associate-evidence">F-012 · Ingest, Classify, Extract and Associate Evidence</h2>
+<p><strong>In one line.</strong> F-012 registers each piece of evidence, reads it with an AI agent, sends uncertain results to a person, and links the evidence to the case.</p>
+<p><strong>The simple picture.</strong> Think of a library that receives a box of books. A librarian logs each book, reads the cover to find the type and the main details, and shelves it with the right collection. If the cover is unclear, a senior librarian decides. F-012 does the same: E3 logs the document, an agent classifies and extracts it, and a person reviews results below the threshold.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-012.1 in weeks 1 to 3. Pod W5 leads, with A2, W4 and W3. A1 holds the specification.</li>
+<li>E3, the evidence vault, gets its storage on an S3 vault with Object Lock, the catalogue and <code>registerEvidence</code> in week 1.</li>
+<li>AG-01 (classify and extract) and AG-02 (associate) run on E7, the agent platform, with a Bedrock Guardrail before the first live model call.</li>
+<li>E9, the orchestration engine, runs the extraction child with a review route. W4 builds the X3 (case operations) review task and the return form.</li>
+<li>Manual and offline return registration, and the first deterministic checklist.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>An upload reaches E3 quarantine. The W3 malware scan marks it clean.</li>
+<li>E3 registers the evidence and publishes an event.</li>
+<li>The extraction child calls AG-01 to classify, then to extract. E3 records the result as a proposal.</li>
+<li>If the confidence is below the threshold, or the threshold is not set, a person reviews the result in X3.</li>
+<li>E3 records the decision. AG-02 proposes the association, and E3 creates and checks it.</li>
+<li>Staff can register a manual or offline return in X3.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Threshold values.</strong> THR-C03-01 to -03 are provisional and &quot;not for release&quot;, so each output goes to review in Sprint 2 (OD-E7-10, data architect).</li>
+<li><strong>Scope boundary.</strong> Duplicate and conflict detection move to Sprint 3. The product team is to confirm this in the feature functional design (OD-TFS-F012.1-05).</li>
+<li><strong>Required fields.</strong> The council split the registration fields into &quot;refuse if absent&quot; and &quot;register with a flag&quot;. The C03 owner is to confirm (OD-TFS-F012.1-06).</li>
+<li><strong>Fallback when the extraction service is off.</strong> The specification follows the manual path in X3. The feature design says to wait for a replacement. The product team is to confirm (OD-TFS-F012.1-04).</li>
+<li><strong>Data path.</strong> The path from the build account to the ClientCo data account is open (OD-E3-01). The build uses a repository interface and the DEV vault.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-012/TFS-F012.1.md">TFS-F012.1</a> · <a href="sdlc/features/F-012/review/REVIEW-TFS-F012.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-015--entity-resolution">F-015 · Entity Resolution</h2>
+<p><strong>In one line.</strong> F-015 confirms which legal entity the case is about, from the registry, before the ownership, requirement and risk work uses that identity.</p>
+<p><strong>The simple picture.</strong> Think of a bank teller who checks a business name against the official company register before opening an account. If the register shows one clear match, the teller continues. If it shows no match, two matches, or details that differ, the teller asks a supervisor. F-015 does the same: it compares the intake details with a registry result and gives one confirmed identity or an explicit unresolved state.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-015.1 in weeks 1 to 3. Pod W1-B leads, and the A1 product owner holds the specification.</li>
+<li>The C04 (entity, identity and ownership) code resolves to five outcomes. It sits in E10, the entity and reference data engine. In Sprint 2, W1-B builds it in its own repository.</li>
+<li>W5 builds the E10 party match and create operations, the manual registry upload in E3 (evidence vault), and the E2 (source registry) read.</li>
+<li>A2 builds the E9 entity-resolution child workflow. W4 builds the X3 (case operations) registry form and review task.</li>
+<li>An enabler for F-019.1: the E12 risk tables and a provisional risk band at intake.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>E9 gives KYC Ops a registry search task in X3. KYC Ops uploads the registry result to E3.</li>
+<li>E10 matches the party on its identifiers. If the match is absent or unclear, a person links or creates the party.</li>
+<li>The C04 code compares the intake details with the registry result.</li>
+<li>If there is one match, the entity is resolved, and E10 publishes <code>entity-validated</code> for F-019, F-004 and F-016.</li>
+<li>If there is no match, more than one match, or a discrepancy, an analyst reviews in X3, and C04 runs again.</li>
+<li>If the source is unavailable, the registry search task returns.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Automated registry.</strong> Sprint 2 uses the manual registry path. The ASIC connector is Sprint 4, and AI entity matching is Sprint 3.</li>
+<li><strong>Match keys and four eyes.</strong> The client match keys and four-eyes review for a link are to confirm (OD-E10-04, OD-E10-05). The build uses test keys and one reviewer.</li>
+<li><strong>Unresolved events.</strong> Whether E10 publishes an event for an unresolved status is to confirm by the W1-B lead (OD-TFS-F015.1-01).</li>
+<li><strong>Shared schema.</strong> Two repositories write the <code>party</code> schema in Sprint 2. The data architect confirms one migration runner (OD-TFS-F015.1-02).</li>
+<li><strong>Test identifiers.</strong> Test company numbers must be synthetic. The confirmation that the range is unallocated is to confirm.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-015/TFS-F015.1.md">TFS-F015.1</a> · <a href="sdlc/features/F-015/review/REVIEW-TFS-F015.1.md">Review brief</a> · <a href="sdlc/features/F-015/ffd/V1/FFD-F015_v0.1.md">FFD-F015</a></p>
+<hr>
+<h2 id="f-016--ownership-and-control">F-016 · Ownership and Control</h2>
+<p><strong>In one line.</strong> F-016 builds the current, evidence-backed picture of who owns and who controls the client legal entity.</p>
+<p><strong>The simple picture.</strong> Think of a family tree for a company. Each line in the tree is a shareholding or a control right, and each line must point to a document that proves it. The product draws the lines that it can prove now, and it marks the other branches as open. When new evidence arrives, the product works again on the affected branch only. When two documents disagree, an analyst makes the decision. F-017, a later feature, then reads the finished tree to find the beneficial owners.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-016.1: the graph build, the control test, the branch need, the review decision, completion, the ownership snapshot and the provisional party set.</li>
+<li>The C04 code (entity, identity and ownership) runs inside E10, the entity and reference data engine. E10 holds the ownership graph in Aurora <code>party.party_relationship</code>. E3, the evidence vault, gives the accepted ownership facts.</li>
+<li>E9, the orchestration engine, runs an ownership child workflow. X3, the internal case operations surface, shows the ownership view and the review task.</li>
+<li>Pods: W1-B leads. W5 builds the E10 graph and E3 retrieval, A2 builds the workflow, W4 builds the X3 screens, and W1-A gives the configuration rows and two guest builders.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>E9 asks the C04 code to assess ownership for the case and its root party.</li>
+<li>The C04 code reads the accepted ownership facts from E3, matches or creates each holder in E10 and records each supported edge.</li>
+<li>If a fact for a branch is absent, the product raises an information need for that branch and keeps the rest of the graph.</li>
+<li>If accepted sources conflict, the case goes to an X3 review task, and the analyst records a decision with a rationale.</li>
+<li>When the completion rule (C04-CFG-03) is met, the product marks the context &quot;Finalised&quot;, takes a snapshot and publishes the ownership-complete event.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Holder to party.</strong> The rule that turns a holder in a fact into an E10 party (match, no match or ambiguous) is to confirm by the C04 steward with the E10 owner (OD-TFS-F016.1-01).</li>
+<li><strong>Board appointment control.</strong> UBO scenario 7 sends each board-appointment right to human review. The C04 steward and the product team confirm if this applies always or only where sources conflict (OD-TFS-F016.1-04).</li>
+<li><strong>F-013 on hold.</strong> In DEV, the ownership subset closes only from seeded need outcomes. The &quot;Finalised&quot; test carries the label &quot;F-013 on hold&quot;.</li>
+<li><strong>Test data and rule values.</strong> The labelled set of the 17 ownership scenarios is to confirm by ClientCo and the testing pod (OD-CD-C04-12). The control and completion rules, and the walk depth of 5, use test values until the C04 steward confirms them.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-016/TFS-F016.1.md">TFS-F016.1</a> · <a href="sdlc/features/F-016/review/REVIEW-TFS-F016.1.md">Review brief</a> · <a href="sdlc/features/F-016/ffd/V1/FFD-F016_v0.1.md">FFD-F016 v0.1</a></p>
+<hr>
+<h2 id="f-018--screening-outcomes">F-018 · Screening Outcomes</h2>
+<p><strong>In one line.</strong> F-018 screens each relevant party of a case against sanctions, PEP, adverse media and internal watchlist checks, and records each result and decision.</p>
+<p><strong>The simple picture.</strong> Think of a security check at an airport. Each traveller must have a passport and a ticket before the check starts. Each traveller goes through four scanners, and an officer records what each scanner shows. If a scanner shows a possible match, the officer decides if it is a real match, or sends it to a specialist. The flight leaves only when each traveller has a result from each scanner and no question stays open.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-018.1: readiness for each party, results, dispositions, follow-ups and the three-part completion check.</li>
+<li>E12, the risk engine, holds the screening module and publishes the &quot;screening party readied&quot; event.</li>
+<li>E9, the orchestration engine, runs a screening child, one item child for each party, and a signal router for a party that arrives late.</li>
+<li>X3, the internal case operations surface, gives the screening view (X3-VIEW-05) through the staff BFF routes.</li>
+<li>Pods: W1-B leads. A2 builds the workflow, W4 builds the screens, W1-A releases the configuration in manifest v3, and W5 registers the outcome document.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>When E10 publishes a validated entity or a change to the party roles, E12 checks if each party has the mandatory screening inputs.</li>
+<li>For each party that is ready, E12 publishes an event, and E9 starts a screening task for that party.</li>
+<li>The Onboarding Analyst runs the screening in the external tool, registers the outcome document in E3 and records the result for each check.</li>
+<li>For each possible match, the analyst records a disposition: discounted, true match, or refer to FCR (Financial Crime Risk).</li>
+<li>When the population is final, each check has a result, and no finding or follow-up is open, the analyst records completion.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Screening policy.</strong> The mandatory inputs, the readiness rule, the review authority and the outcome codes are to confirm by the ClientCo policy owner (OD-F018-01, OD-F018-02). Sprint 2 uses provisional values.</li>
+<li><strong>Route of a hit.</strong> A hit goes to FCR or to the FCC EDD Analyst. The F-018 product owner confirms the route (OD-CD-C05-06). A change is a configuration change.</li>
+<li><strong>Disposition values.</strong> The product text has four values and Sprint 2 builds three. The C05 business architect and the FCC owner confirm the map (OD-TFS-F018.1-06).</li>
+<li><strong>Final population.</strong> Sprint 2 screens the entity and the F-016 graph parties, marked provisional, until F-017 gives the full population. With F-013 on hold, the end-to-end test runs from seeded need outcomes.</li>
+<li><strong>Builders.</strong> The A2 rows go to two guest builders, G1 and G2, that the head of product engineering names (OD-TFS-F018.1-05). Each row that the run needs must merge by Wed 9 Dec.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-018/TFS-F018.1.md">TFS-F018.1</a> · <a href="sdlc/features/F-018/review/REVIEW-TFS-F018.1.md">Review brief</a></p>
+<hr>
+<h2 id="f-019--risk-rating-and-dd-treatment">F-019 · Risk Rating and DD Treatment</h2>
+<p><strong>In one line.</strong> F-019 rates the risk of a client, sets the due diligence (DD) treatment from that rating, and updates the rating as the case learns more.</p>
+<p><strong>The simple picture.</strong> Think of an insurance quote. The insurer gives an early quote from the first form, and then a final quote after it checks more facts. Each fact is a risk factor with a score, and the total gives a band. The band sets how much checking the client gets. In this product, an AI agent proposes the factors, and a person confirms each factor that the agent is less sure of.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>F-019.1, initial rating and DD treatment: AG-14, the risk factor agent on E7 (the agent platform), proposes factors. E12, the risk engine, records the decisions, calculates the band and sets the DD treatment.</li>
+<li>F-019.2, the post-ownership rating: E12 rates again after ownership and after screening. At Step 8 (the completeness, risk, QA and readiness stages), it fixes the final rating and the review frequency.</li>
+<li>E12 sends a notice to C02 (requirements, run by E1) when the applicability context changes. The context is the band, the DD level and the ECDD (enhanced customer due diligence) circumstance.</li>
+<li>X3, the internal case operations surface, shows the risk panel and the factor review task. E6, the configuration store, holds the rules in manifest v2.</li>
+<li>Pods: W1-B leads. W1-A gives the rules and guest builders, A2 builds the workflow, W4 builds the screens, and W5 gives the refresh baseline.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>E9 invokes AG-14. E12 records each proposed factor with its confidence.</li>
+<li>A factor at or above the threshold THR-C05-01 (0.90 in the build environments) is accepted. The analyst confirms or corrects each other factor in X3.</li>
+<li>E12 calculates the band. The DD treatment is the stricter of the band level and the IROS level (the ClientCo rules for an existing institutional relationship).</li>
+<li>E12 publishes the DD treatment once. If the band is High, E12 also records an early notice in E8, the decision ledger.</li>
+<li>After ownership and after screening, E12 calculates again. A data change between these points updates a working profile.</li>
+<li>At Step 8, E12 gives the final band, a borderline indicator, the review frequency and, for a High band, the hand-off condition.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>AI threshold.</strong> THR-C05-01 is 0.90 with status <code>SET</code> in the NTT DATA build environments only. It stays &quot;provisional, not for release&quot; for ClientCo. The council asked for a review of the AG-14 evidence pack by the Quality and AI Assurance Lead before the first live call.</li>
+<li><strong>Rule values.</strong> The IROS levels, the post-ownership factors and the applicability attribute list use test values. The C05 owner confirms them with ClientCo (OD-C05-13, OD-TFS-F019.2-01, OD-E1-15).</li>
+<li><strong>Product text conflict.</strong> FFD-F019 v1.2 publishes every rating to C02. CAP-C05 sends a notice only on a change. Sprint 2 follows CAP-C05, and the C05 product owner confirms (OD-TFS-F019.2-06).</li>
+<li><strong>Refresh baseline.</strong> E3 reads a baseline only by its ID. The operation <code>listBaselines</code> is to confirm in the data architecture contract. Until then, the E9 case context gives the ID (OD-TFS-F019.2-05).</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-019/TFS-F019.1.md">TFS-F019.1</a> · <a href="sdlc/features/F-019/TFS-F019.2.md">TFS-F019.2</a> · <a href="sdlc/features/F-019/review/REVIEW-TFS-F019.1.md">Review brief F019.1</a> · <a href="sdlc/features/F-019/review/REVIEW-TFS-F019.2.md">Review brief F019.2</a></p>
+<hr>
+<h2 id="f-020--fcr-and-edd-review">F-020 · FCR and EDD Review</h2>
+<p><strong>In one line.</strong> F-020 sends a case to a specialist team, FCR (Financial Crime Risk) or FCR EDD (enhanced due diligence), and returns the specialist result to the part of the product that asked for it.</p>
+<p><strong>The simple picture.</strong> Think of a family doctor who refers a patient to a specialist. The doctor writes a referral letter with the reason and the test results. The specialist reviews the case and sends a report back. The family doctor then acts on the report without a change to it. For a serious decision, a second specialist must sign the report.</p>
+<p><strong>What Sprint 2 builds.</strong></p>
+<ul>
+<li>Increment F-020.1: referrals for four FCR types (screening hit, non-CIP alternative evidence, High-risk review, requirement exception) and for FCR EDD.</li>
+<li>E12, the risk engine, decides if a trigger needs a referral, builds the package and applies the specialist result.</li>
+<li>E9, the orchestration engine, holds the hand-off record and runs the referral child workflow. X3 gives the referral view, the specialist tasks and the requirement exception form.</li>
+<li>E1 applies a requirement exception, and C03 (data and evidence) applies a non-CIP result.</li>
+<li>Pods: A2 leads. W1-B builds the trigger and result logic, W1-A gives the role list and manifest v3, W5 builds the C03 step, and W4 builds the screens.</li>
+</ul>
+<p><strong>How it works.</strong></p>
+<ol>
+<li>A trigger comes from a screening hit, from Step 8, from the non-CIP evidence path or from the requirement exception form.</li>
+<li>E12 returns a trigger decision with the route, the referral type and the package.</li>
+<li>E9 creates a hand-off. If a referral is open on that route, the new trigger joins it.</li>
+<li>The analyst submits the referral. The specialist acknowledges it, reviews the case in X3 and returns a structured result.</li>
+<li>E9 applies the hold checks and the four-eyes check, and then gives the result unchanged to its target: E12, E1 or E3.</li>
+<li>E9 closes the referral and clears the &quot;specialist outstanding&quot; blocker on the case.</li>
+</ol>
+<p><strong>Key challenge areas.</strong></p>
+<ul>
+<li><strong>Two owners of one record.</strong> C07 owns the hand-off state and C05 owns the specialist state. Sprint 2 stores both on one table. The C07 and C05 business architects confirm (OD-TFS-F020.1-09).</li>
+<li><strong>Case status during EDD.</strong> The status is &quot;In EDD&quot;, or &quot;In progress&quot; with &quot;Waiting on specialist&quot;. The process owner confirms before the Sprint 3 build (OD-C07-08).</li>
+<li><strong>Four eyes.</strong> The council asked for an E8 record of the memo preparer, so that the check stops the same person who prepared an EDD memo from approving it.</li>
+<li><strong>Access to results.</strong> A referral result can hold a PEP classification. The council limited the full result to four named roles.</li>
+<li><strong>Scope and values.</strong> The requirement exception type, the configuration fields and the route SLAs are to confirm by the C05 owners. The override approval type waits for F-019.3 in Sprint 3.</li>
+</ul>
+<p><strong>Sources.</strong> <a href="sdlc/features/F-020/TFS-F020.1.md">TFS-F020.1</a> · <a href="sdlc/features/F-020/review/REVIEW-TFS-F020.1.md">Review brief</a></p>
+
+</body>
+</html>
